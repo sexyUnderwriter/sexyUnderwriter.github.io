@@ -1,0 +1,22 @@
+# Publish this file at the hostname's /robots.txt, not only inside /site/.
+# These voluntary rules are not access controls and do not bind every bot.
+# Ordinary search crawling is allowed; AI-related agents below are opted out.
+User-agent: *
+Allow: /
+
+# OpenAI training, automated search, and user-directed retrieval.
+# User-directed requests may not honor robots.txt.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Disallow: /
+
+# Anthropic training, automated search, and user-directed retrieval.
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Disallow: /
+
+# Google product-use control; not a separate crawler or Google Search opt-out.
+User-agent: Google-Extended
+Disallow: /

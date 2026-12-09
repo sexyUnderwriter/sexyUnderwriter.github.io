@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#283b35">
+    <meta name="description" content="Explore Otto Rhein's handwritten writings, original scans, and sourced historical context.">
+    <title>Otto Rhein — Writings & Context</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="license" href="../LICENSE">
+    <script src="./data.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Otto Rhein archive home">
+        <span class="wordmark-mark" aria-hidden="true">OR</span>
+        <span>Otto Rhein <span class="wordmark-sub">Family Archive</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link is-active" data-view="writings" aria-current="page">Writings</button>
+        <button class="nav-link" data-view="timeline">Timeline</button>
+        <button class="nav-link" data-view="places">Places</button>
+        <button class="nav-link" data-view="sources">Sources</button>
+        <button class="nav-link" data-view="about">About</button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A family archive · Chicago, 1903–1904</p>
+          <h1 id="page-title">A young writer’s world,<br><em>in his own hand.</em></h1>
+          <p class="hero-intro">Explore Otto Rhein’s handwritten essays and schoolwork alongside the history, people, and places he mentions.</p>
+          <a class="hero-action" href="#collection">Browse the writings <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-image-wrap">
+          <div class="hero-image-frame">
+            <img id="cover-image" alt="Cover of Otto Rhein’s handwritten notebook, dated June 24, 1904">
+          </div>
+          <p class="image-caption">The notebook cover · June 24, 1904</p>
+          <span class="hero-stamp" aria-hidden="true">1904</span>
+        </div>
+        <div class="hero-rule" aria-hidden="true"></div>
+      </section>
+
+      <section class="archive-facts" aria-label="Archive at a glance">
+        <div><strong>54</strong><span>digitized page scans</span></div>
+        <div><strong>29</strong><span>indexed topics represented</span></div>
+        <div><strong>36</strong><span>selected public references</span></div>
+        <p>One index topic, “Riddle,” is not present in the surviving scans.</p>
+      </section>
+
+      <section class="archive-browser" id="collection" aria-labelledby="browser-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="section-eyebrow">The collection</p>
+            <h2 id="browser-heading">Browse the writings</h2>
+          </div>
+          <p class="section-note" id="view-intro">Open a piece to view its original pages and the historical notes that help place it in time.</p>
+        </div>
+
+        <div class="browser-controls" id="browser-controls">
+          <label class="search-box">
+            <span class="visually-hidden">Search writings, places, and historical context</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Search a title, place, person, or year">
+            <kbd>/</kbd>
+          </label>
+          <div class="filter-row" id="filter-row" aria-label="Filter writings"></div>
+        </div>
+
+        <div id="view-content" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-mark" aria-hidden="true">OR</div>
+      <p>Made for family discovery. Original handwriting is shown as scanned; historical notes are editorial and linked to their sources.</p>
+      <a href="./usage.html">Permissions &amp; AI use</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <dialog id="piece-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-shell">
+        <button class="dialog-close" type="button" aria-label="Close writing details">×</button>
+        <div id="dialog-content"></div>
+      </div>
+    </dialog>
+
+    <dialog id="image-dialog" class="image-dialog" aria-label="Scanned page viewer">
+      <button class="image-dialog-close" type="button" aria-label="Close scanned page">×</button>
+      <figure>
+        <img id="large-scan" alt="">
+        <figcaption id="large-scan-caption"></figcaption>
+      </figure>
+    </dialog>
+    <noscript><p class="noscript-note">Please enable JavaScript to browse the writings and scan viewer.</p></noscript>
+  </body>
+</html>
