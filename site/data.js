@@ -35,7 +35,9 @@ window.OTTO_ARCHIVE = {
     { id: 33, title: "U.S. National Archives — Declaration of Independence", url: "https://www.archives.gov/founding-docs/declaration", note: "The Declaration and the United States in 1776." },
     { id: 34, title: "Nebraska State Historical Society — J. Sterling Morton creates Arbor Day", url: "https://history.nebraska.gov/j-sterling-morton-creates-arbor-day/", note: "Morton’s role and Nebraska Arbor Day dates." },
     { id: 35, title: "National Park Service — Lexington’s Lost Battlefield", url: "https://www.nps.gov/mima/learn/historyculture/parker-s-revenge-lexington-s-lost-battlefield.htm", note: "Lexington battle date, April 19, 1775." },
-    { id: 36, title: "The Royal Family — George II", url: "https://www.royal.uk/george-ii", note: "George II reigned from 1727 to 1760." }
+    { id: 36, title: "The Royal Family — George II", url: "https://www.royal.uk/george-ii", note: "George II reigned from 1727 to 1760." },
+    { id: 37, title: "University of Toronto — Payne’s song from Clari", url: "https://rpo.library.utoronto.ca/content/song-0", note: "Lyrics, Bishop’s musical attribution, the original 1823 libretto, and the May 8 premiere at Covent Garden." },
+    { id: 38, title: "Library of Congress — Home, sweet home sheet music", url: "https://www.loc.gov/item/ihas.100004718/", note: "Digitized sheet-music record crediting H. R. Bishop, published by McKinley Music Co. in Chicago; not identified as Otto’s source edition." }
   ],
   unpairedDates: [
     { date: "1904-01-25", label: "Composition date recorded; title unpaired", detail: "The research register records January 25, 1904, but does not securely associate it with a title. Verify the scan before assigning it." },
@@ -142,8 +144,16 @@ window.OTTO_ARCHIVE = {
     },
     {
       id: "home-sweet-home", section: "12-home-sweet-home", title: "Home Sweet Home", date: "February 26, 1904", sortDate: "1904-02-26", category: "Personal",
-      summary: "A personal school composition; no specific historical context is identified in the register.",
-      places: [], context: []
+      summary: "Otto copied the refrain of the 1823 song “Home! Sweet Home!” and illustrated it with a house.",
+      places: [{ name: "Covent Garden, London", status: "context only" }],
+      context: [
+        { heading: "The song behind the page", status: "confirmed", text: "The title and refrain identify “Home! Sweet Home!”: music by Henry Rowley Bishop and words by John Howard Payne. The song appeared in Clari; or, The Maid of Milan, first performed at the Theatre Royal, Covent Garden, London, on May 8, 1823. In the opera, Clari sings of her longing for home. The premiere date and London location are historical context, not details written on Otto’s page.", sources: [37, 38] },
+        { heading: "An illustrated quotation, not an original song", status: "confirmed", text: "Otto’s page combines a short handwritten musical excerpt, the refrain beginning “Home, home sweet, sweet, home!”, a house drawing, and his signature. February 26, 1904 is the date on his notebook entry, not the date the song was composed. The song was already about eighty years old. His signature does not establish authorship of the music or lyrics.", sources: [37] },
+        { heading: "What remains unknown", status: "unresolved", text: "The page is best described as an illustrated musical quotation, possibly a copying exercise. We have not identified the printed arrangement Otto used or established whether he supplied the harmonization. The Library of Congress score is a comparison resource, not a proven source for this page. The pictured house has not been identified as Otto’s actual home.", sources: [38] }
+      ],
+      events: [
+        { date: "1823-05-08", label: "Clari premieres with “Home! Sweet Home!”", detail: "Theatre Royal, Covent Garden, London. Context for the song Otto copied in 1904, not a date stated in his entry.", sources: [37] }
+      ]
     },
     {
       id: "marlborough", section: "13-marlborough", title: "The Duke of Marlborough", date: "Date not paired", category: "People & history",
