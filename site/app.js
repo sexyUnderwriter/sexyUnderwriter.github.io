@@ -5,6 +5,8 @@
   const dialogContent = document.querySelector("#dialog-content");
   const imageDialog = document.querySelector("#image-dialog");
   const largeScan = document.querySelector("#large-scan");
+  const scanZoom = document.querySelector("#scan-zoom");
+  const scanViewport = document.querySelector(".scan-viewport");
   const search = document.querySelector("#search");
   const filterRow = document.querySelector("#filter-row");
   const navButtons = [...document.querySelectorAll(".nav-link")];
@@ -66,12 +68,50 @@
     return button;
   };
 
+  const resetZoom = () => {
+    scanZoom.classList.remove("is-zoomed");
+    scanZoom.style.removeProperty("width");
+    scanZoom.style.removeProperty("height");
+    scanZoom.setAttribute("aria-pressed", "false");
+    scanZoom.setAttribute("aria-label", "Zoom in on scanned page");
+    scanViewport.scrollTo(0, 0);
+  };
+
   const openImage = (scan) => {
+    resetZoom();
+    scanZoom.disabled = true;
     largeScan.src = scan.path;
     largeScan.alt = `Original handwritten scan ${scan.number}`;
     document.querySelector("#large-scan-caption").textContent = `Original scan ${String(scan.number).padStart(2, "0")}`;
+    scanZoom.disabled = !largeScan.complete || !largeScan.naturalWidth;
     imageDialog.showModal();
   };
+
+  largeScan.addEventListener("load", () => { scanZoom.disabled = false; });
+  largeScan.addEventListener("error", () => {
+    scanZoom.disabled = true;
+    document.querySelector("#large-scan-caption").textContent = "This scan could not be loaded. Close the viewer and try again.";
+    console.error("Could not load scanned page:", largeScan.src);
+  });
+  scanZoom.addEventListener("click", (event) => {
+    if (scanZoom.classList.contains("is-zoomed")) {
+      resetZoom();
+      return;
+    }
+    const bounds = largeScan.getBoundingClientRect();
+    const x = event.detail ? Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)) : .5;
+    const y = event.detail ? Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height)) : .5;
+    const scale = Math.max(2, largeScan.naturalWidth / bounds.width);
+    const width = bounds.width * scale;
+    const height = bounds.height * scale;
+    scanZoom.style.width = `${width}px`;
+    scanZoom.style.height = `${height}px`;
+    scanZoom.classList.add("is-zoomed");
+    scanZoom.setAttribute("aria-pressed", "true");
+    scanZoom.setAttribute("aria-label", "Zoom out to fit scanned page");
+    scanViewport.scrollTo(x * width - scanViewport.clientWidth / 2, y * height - scanViewport.clientHeight / 2);
+  });
+  imageDialog.addEventListener("close", resetZoom);
 
   const openPiece = (piece) => {
     dialogContent.replaceChildren();
@@ -427,6 +467,9 @@
       if (cover) {
         const coverImage = document.querySelector("#cover-image");
         coverImage.src = cover.path;
+        const coverButton = coverImage.closest("button");
+        coverButton.disabled = false;
+        coverButton.addEventListener("click", () => openImage(cover));
       }
       renderFilters();
       renderView();

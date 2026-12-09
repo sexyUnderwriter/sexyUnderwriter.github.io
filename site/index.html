@@ -36,9 +36,9 @@
           <a class="hero-action" href="#collection">Browse the writings <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-image-wrap">
-          <div class="hero-image-frame">
+          <button class="hero-image-frame" type="button" aria-label="Open notebook cover" disabled>
             <img id="cover-image" alt="Cover of Otto Rhein’s handwritten notebook, dated June 24, 1904">
-          </div>
+          </button>
           <p class="image-caption">The notebook cover · June 24, 1904</p>
           <span class="hero-stamp" aria-hidden="true">1904</span>
         </div>
@@ -92,9 +92,14 @@
     <dialog id="image-dialog" class="image-dialog" aria-label="Scanned page viewer">
       <button class="image-dialog-close" type="button" aria-label="Close scanned page">×</button>
       <figure>
-        <img id="large-scan" alt="">
+        <div class="scan-viewport">
+          <button id="scan-zoom" class="scan-zoom" type="button" aria-label="Zoom in on scanned page" aria-pressed="false" aria-describedby="scan-zoom-help" disabled>
+            <img id="large-scan" alt="">
+          </button>
+        </div>
         <figcaption id="large-scan-caption"></figcaption>
       </figure>
+      <p id="scan-zoom-help" class="scan-zoom-help">Click the image to zoom in. Scroll to explore; click again to fit the page.</p>
     </dialog>
     <noscript><p class="noscript-note">Please enable JavaScript to browse the writings and scan viewer.</p></noscript>
   </body>
