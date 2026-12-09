@@ -37,12 +37,11 @@ window.OTTO_ARCHIVE = {
     { id: 35, title: "National Park Service — Lexington’s Lost Battlefield", url: "https://www.nps.gov/mima/learn/historyculture/parker-s-revenge-lexington-s-lost-battlefield.htm", note: "Lexington battle date, April 19, 1775." },
     { id: 36, title: "The Royal Family — George II", url: "https://www.royal.uk/george-ii", note: "George II reigned from 1727 to 1760." },
     { id: 37, title: "University of Toronto — Payne’s song from Clari", url: "https://rpo.library.utoronto.ca/content/song-0", note: "Lyrics, Bishop’s musical attribution, the original 1823 libretto, and the May 8 premiere at Covent Garden." },
-    { id: 38, title: "Library of Congress — Home, sweet home sheet music", url: "https://www.loc.gov/item/ihas.100004718/", note: "Digitized sheet-music record crediting H. R. Bishop, published by McKinley Music Co. in Chicago; not identified as Otto’s source edition." }
+    { id: 38, title: "Library of Congress — Home, sweet home sheet music", url: "https://www.loc.gov/item/ihas.100004718/", note: "Digitized sheet-music record crediting H. R. Bishop, published by McKinley Music Co. in Chicago; not identified as Otto’s source edition." },
+    { id: 39, title: "Academy of American Poets — To a Waterfowl", url: "https://poets.org/poem/waterfowl", note: "William Cullen Bryant’s poem; its closing stanza corresponds to the verse in Migration of Birds. A comparison text, not an identified source edition." },
+    { id: 40, title: "Quote Investigator — The Joy That You Give to Others", url: "https://quoteinvestigator.com/2015/12/24/joy-give/", note: "Documents the closing lines of Margaret E. Sangster’s The Christmas Tree in The Elocutionist’s Journal, January 1878, p. 1. Secondary attribution research; the cited original was not inspected in this review." }
   ],
-  unpairedDates: [
-    { date: "1904-01-25", label: "Composition date recorded; title unpaired", detail: "The research register records January 25, 1904, but does not securely associate it with a title. Verify the scan before assigning it." },
-    { date: "1904-02-10", label: "Composition date recorded; title unpaired", detail: "The research register records February 10, 1904, but does not securely associate it with a title. Verify the scan before assigning it." }
-  ],
+  unpairedDates: [],
   indexedPlaces: [
     { name: "Mount Vernon", note: "Included in the corpus-wide place index; its essay link is not paired in the current register." },
     { name: "Central Park", note: "Included in the corpus-wide place index; its essay link is not paired in the current register." },
@@ -63,7 +62,7 @@ window.OTTO_ARCHIVE = {
       events: [{ date: "1903-09-07", label: "Labor Day parade described on Michigan Avenue", detail: "Labor Day 1903 fell on the first Monday in September.", sources: [20] }]
     },
     {
-      id: "alfred", section: "02-king-alfred", title: "King Alfred", date: "Date not paired", category: "People & history",
+      id: "alfred", section: "02-king-alfred", title: "King Alfred", date: "October 9, 1903", sortDate: "1903-10-09", category: "People & history",
       summary: "Otto recounts the life of Alfred the Great and gives 901 as his death year.",
       places: [{ name: "Wessex" }, { name: "Winchester" }],
       context: [
@@ -90,10 +89,11 @@ window.OTTO_ARCHIVE = {
     },
     {
       id: "migration", section: "05-migration-of-birds", title: "Migration of Birds", date: "October 16, 1903", sortDate: "1903-10-16", category: "Nature & place",
-      summary: "Birds, “the lake,” and Bubbly Creek bring local geography into a nature essay.",
-      places: [{ name: "Bubbly Creek" }, { name: "“the lake”", status: "unresolved" }],
+      summary: "Birds, “the lake,” and an uncertain creek name bring local geography into a nature essay.",
+      places: [{ name: "Bubbly Creek", status: "possible match" }, { name: "“the lake”", status: "unresolved" }],
       context: [
-        { heading: "Chicago waterways", status: "confirmed", text: "Bubbly Creek is a Chicago River waterway. Otto says “the lake”; Lake Michigan is likely in context, but keep his less-specific wording and label that identification as unresolved.", sources: [23] }
+        { heading: "Chicago waterways", status: "inferred", text: "Bubbly Creek is a Chicago River waterway and a plausible identification of the uncertain creek name in this entry, not a fully secure transcription of it. Otto also says “the lake”; Lake Michigan is likely in context, but keep his less-specific wording and label that identification as unresolved.", sources: [23] },
+        { heading: "A borrowed poetic opening", status: "confirmed", text: "The verse at the beginning corresponds to the closing stanza of William Cullen Bryant’s “To a Waterfowl.” The Academy of American Poets supplies a comparison text. This identifies the quoted work, not the edition Otto used; uncertain manuscript readings remain marked in the transcription rather than silently replaced with the published wording.", sources: [39] }
       ]
     },
     {
@@ -129,7 +129,7 @@ window.OTTO_ARCHIVE = {
       ]
     },
     {
-      id: "edward", section: "11-edward-vii", title: "Edward VII", date: "Date not paired", category: "People & history",
+      id: "edward", section: "11-edward-vii", title: "Edward VII", date: "February 10, 1904", sortDate: "1904-02-10", category: "People & history",
       summary: "Otto describes the life and travels of Edward VII, including his North American tour.",
       places: [{ name: "Buckingham Palace" }, { name: "London" }, { name: "Windsor" }, { name: "France" }, { name: "North America" }],
       context: [
@@ -156,7 +156,7 @@ window.OTTO_ARCHIVE = {
       ]
     },
     {
-      id: "marlborough", section: "13-marlborough", title: "The Duke of Marlborough", date: "Date not paired", category: "People & history",
+      id: "marlborough", section: "13-marlborough", title: "The Duke of Marlborough", date: "January 25, 1904", sortDate: "1904-01-25", category: "People & history",
       summary: "A biographical essay about John Churchill and the Battle of Blenheim.",
       places: [{ name: "Blenheim" }, { name: "Bavaria" }],
       context: [
@@ -187,8 +187,10 @@ window.OTTO_ARCHIVE = {
     },
     {
       id: "christmas", section: "16-christmas", title: "Christmas", date: "December 21, 1903", sortDate: "1903-12-21", category: "Personal",
-      summary: "A December 1903 composition; the register does not identify a specific historical event or place.",
-      places: [], context: []
+      summary: "An illustrated December 1903 page of Christmas verse, including lines associated with Margaret E. Sangster’s “The Christmas Tree.”",
+      places: [], context: [
+        { heading: "The closing verse", status: "inferred", text: "The lines beginning “For somehow, not only for Christmas” match the conclusion of Margaret E. Sangster’s “The Christmas Tree.” Quote Investigator traces the poem to The Elocutionist’s Journal in January 1878 and explains its later misattribution to Whittier. This attribution rests on that documented secondary research; we have not inspected the 1878 original or identified Otto’s source. The opening toy verse remains unidentified in this review.", sources: [40] }
+      ]
     },
     {
       id: "politics", section: "17-politics", title: "Politics", date: "March 8, 1904", sortDate: "1904-03-08", category: "People & history",
@@ -203,9 +205,10 @@ window.OTTO_ARCHIVE = {
       ]
     },
     {
-      id: "spring", section: "18-spring", title: "Spring", date: "March 3, 1904", sortDate: "1904-03-03", category: "Nature & place",
-      summary: "Otto writes about the start of spring and its seasonal signs.",
+      id: "spring", section: "18-spring", title: "Spring", date: "March 3 · 1904 inferred", sortDate: "1904-03-03", category: "Nature & place",
+      summary: "Otto writes about the start of spring and its seasonal signs; the year 1904 is inferred.",
       places: [], context: [
+        { heading: "Dating this entry", status: "inferred", text: "The visible date is March 3, without a written year. The year 1904 is inferred from the notebook context, not transcribed from this date line.", sources: [] },
         { heading: "The equinox in 1904", status: "corrected", text: "Otto says spring begins March 21. The astronomical vernal equinox in 1904 occurred March 20.", sources: [25] }
       ],
       events: [{ date: "1904-03-20", label: "Vernal equinox", detail: "Astronomical spring began on March 20 in 1904.", sources: [25] }]

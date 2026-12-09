@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "reviewDate": "2026-12-09",
+  "reviewMethod": "AI-assisted image comparison and editorial review; independent human review pending.",
+  "findings": [
+    "All 54 ordered scans were visually checked against the supplied draft transcripts. Comparison is AI-assisted image checking only; status remains draft and human review is still pending.",
+    "Cover and index are separate records (1 and 2) sharing index.md; ribbon scan 45 has a description rather than transcript and no sourceFile.",
+    "Page boundaries verified include Vacation 3–4, King Alfred 5–6, Migration of Birds 10–11, Erosion 12–13, Lobo 18–21, Thanksgiving 25–26, Christmas 28–29, Spring 31–32, Life Saving Station 34–35, Grant 36–37, Patriotism 38–39, Arbor Day 40–41, Field Museum 42–43, Flags 46–47, Evangeline 48–49, Normal School 50–51, and Algebra 52–53.",
+    "The Edward VII date (scan 22: Feb. 10, 1904) and Marlborough date (scan 24: Jan. 25, 1904) are legible in the images. Their respective texts stop mid-sentence in the surviving sequence; no continuation was supplied.",
+    "Retain manuscript spellings, historical claims, grammar, insertions, and cancellations. Uncertain readings are explicitly flagged; no external or published text was used to complete them.",
+    "The handwritten index lists Riddle as topic 30, but no matching page is among the 54 scans. The back cover is scan 54."
+  ],
+  "corrections": [
+    {
+      "number": 3,
+      "sourceFile": "vacation.md",
+      "supplied": "some shopping clerk",
+      "reading": "some shipping clerk",
+      "basis": "Visible handwriting in scan 3."
+    },
+    {
+      "number": 10,
+      "sourceFile": "migration-of-birds.md",
+      "supplied": "[Unclear: It] who / On the long way",
+      "reading": "He who / In the long way",
+      "basis": "Visible handwriting in scan 10, not substitution from a published poem."
+    }
+  ],
+  "pages": [
+    {
+      "number": 1,
+      "sourceFile": "index.md",
+      "text": "Chicago, Ill., June 24, 1904\nNot Words But Deeds\nEssays\nRoom one\nMcClellan School\nOtto Rhein\n[Pencil number 85 at upper right.]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Cover text and layout checked; preserve the date as written."
+      ]
+    },
+    {
+      "number": 2,
+      "sourceFile": "index.md",
+      "text": "INDEX\n1 Vacation\n2 King Alfred\n3 My Room\n4 Autumn\n5 Migration of Birds\n6 Erosion\n7 Thermometer\n8 Ornament\n9 Personal Appearance\n10 Lobo\n11 Edward VII\n12 Home Sweet Home\n13 Marlborough\n14 Thanksgiving\n15 Sports\n16 Christmas\n17 Politics\n18 Spring\n19 Easter\n20 Life Saving Service\n21 U.S. Grant\n22 Patriotism\n23 Arbor Day\n24 Visit to Fields Museum\n25 Louisiana Purchase\n26 Flags\n27 Evangeline\n28 Normal School\n29 Algebra\n30 Riddle",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Index separately recorded from the cover. Riddle is listed but has no corresponding scan in this set."
+      ]
+    },
+    {
+      "number": 3,
+      "sourceFile": "vacation.md",
+      "text": "How I Spent Vacation\nI went to work two days before vacation at the Western Union Telegraph Company. I worked there about four weeks. I did not like that position, and I found another one for 50 cents more salary. I was working there about seven weeks. I was bringing packages to people and running a few errands. I used to get supper money every Saturdays evenings and nights when I work a little longer than other days. I did not have to work on Sunday. I learned some shipping clerk and learned the streets of Chicago. I gave almost all my money to my father and the rest of it I would spend some and save some. And when I stopped working the last weeks money was mine and I bought a wheel.\n\nI went to picnics and to the parks on Sunday, and took a walk every evening. I had some pigeons and they had eggs nearly every two weeks. I used to watch the old ones feed the young ones and I used to eat one every Sunday. I had a little garden in my back yard and had flowers and vegetables growing in it. I played ball, horse-shoes, went swimming and went bicycle riding around parks and boulevards, and played [unclear: phrase] watched all the beautiful birds flying south. And on",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends mid-sentence at “And on”; continuation is scan 4. The phrase after “played” is uncertain; preserve the draft's uncertainty rather than repair its grammar.",
+        "Reading correction: the image reads “shipping clerk,” not the supplied draft’s “shopping clerk.” The repeated “on” across scans 3–4 is present in the manuscript."
+      ]
+    },
+    {
+      "number": 4,
+      "sourceFile": "vacation.md",
+      "text": "on Labor day I went down on Michigan Ave to see the union men parade. Then the day I came to school.\n\nOtto Rhein\nRoom 1\nSept. 17, 1903",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation of scan 3; date and signature are on this scan."
+      ]
+    },
+    {
+      "number": 5,
+      "sourceFile": "king-alfred.md",
+      "text": "Oct. 9th, 1903\nKing Alfred. 871–901\n\nKing Alfred was born in 849, and died in 901 at the age of 52, he was a very intelligent, smart, man. He became king in 871, and he reigned 30 years. He was a Saxon, and he was educated in the schools in [unclear] England. He used to teach school in England. He was at the head of the English army, and the Danes tried to invade England. Guthrum was at the head of the Danish army, and Alfred was beaten and he and his army were scattered. He disguised himself as a harper and went in the Danish camps playing his harp and looking around to see how strong and how weak the army was. Then he gathered up a large army of soldiers and beat the Danes. The Danes had already settled in the West, but they drove them to the east and allowed them to stay there as long as they would not make trouble. Alfred did all he could to build up England, he built schools, build churches, established courts, and he tried to establish trial by jury, and Oxford Castle was begun during his reign. He went to all the countries in Europe and tried to learn all the laws that good. He was a musician",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends with “musician”; the sentence continues on scan 6. The phrase about his schooling remains unclear. Handwritten insertions/cancellations occur in this passage."
+      ]
+    },
+    {
+      "number": 6,
+      "sourceFile": "king-alfred.md",
+      "text": "King Alfred\nand always liked to play the harp. He was an author and he used to write little poems. He was an inventor and he invented the clock. He used to help the poor and he was a very gentle, mannerly, kind, man. He was a very fine intelligent man. When he died all the countries were very sorry and he loved all and everyone loved him.\n\nOtto Rhein\n[Very faint show-through drawings/writing on the lower half.]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation of scan 5; repeated heading is visible. Preserve the wording, including historical claims, as manuscript text."
+      ]
+    },
+    {
+      "number": 7,
+      "sourceFile": "my-room.md",
+      "text": "My Room\nNov. 13, 1903 · Room 1\n\nMy Room is located in Northeastern part of the kitchen. It is cool in the summer and warm in winter. I have all my own things in it. It is about eight feet long and eight feet wide. I have a large bureau and a bed about seven by five feet wide in which I sleep alone. I do not straighten my room because my sister has charge of that. I have three pictures in it and carpet on the floor, a writing desk in which I have some papers in it. I also have a safe where I have marbles and other things in. I have a clothes rack on which I have my coats and hats. I have some shelves which made myself on which I have some little things. I have a large pile of story books which I have read. I put them under the bed. And every summer I will have my room whitewashed and then it is [unclear].\n[Drawings labeled bed and books, bureau, pictures, window, desk, clothes rack, and shelf.]\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Final word after “then it is” is not securely legible; drawings checked and described separately."
+      ]
+    },
+    {
+      "number": 8,
+      "sourceFile": "autumn.md",
+      "text": "Room 1 · October 27, 1903\nOn Autumn Walk\n\nWhen I took my autumn walk, it was a very fine & cool day. The air was fresh and the (shine) sun shone bright. I went Glenwood, and the birds were hopping about and the corn was not very ripe but the other vegetables were growing fine. All the apple trees bore fine large red apples. The farmers had all their oats thrashed and now they were picking their cabbage and were dig their potatoes gathering their apples and other fruit. The skies were clear and the air was cool and everybody seemed to work harder and better than in summer. The people walk more brisk. In Chicago I went to my Grand father and on my way I saw that the trees were getting brown and most of the leaves were off and on the street. People were getting all their coal in and were putting up the storm doors and windows. This morning I went to the library and on my way I saw some men repairing 39th Street. They wore big over coats and had winter gloves. All the Department stores have big advertisements and are trying to sell their winter goods.\nOtto Rhein\n[Small watercolor/drawings along the lower margin.]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Title, date, paragraph and signature checked against scan. Preserve awkward wording and parenthetical “(shine)”."
+      ]
+    },
+    {
+      "number": 9,
+      "sourceFile": "autumn.md",
+      "text": "[Drawing page: two horse-drawn vehicles, including a delivery wagon marked “OPPENHEIM’S GREAT SALE” and a smaller cart marked “GREAT SALE.” Faint reversed show-through from the writing on the other side is visible.]",
+      "kind": "description",
+      "comparison": "image-checked",
+      "notes": [
+        "No continuous story text on this scan; main visible content is the drawing and its lettering."
+      ]
+    },
+    {
+      "number": 10,
+      "sourceFile": "migration-of-birds.md",
+      "text": "Oct. 16, 1903\nMigration of Birds\n\nHe who from zone to zone\nGuides through the boundless sky\nThy certain flight\nIn the long way that I must tread alone\nWill lead my steps aright\n\nWhen the birds want to migrate, they shed their feathers and all of them go and meet at a certain place and discuss the matters, and when they have their leaders picked out they start, and if one of them gets weak and tired and can't fly any further they would kill it. When they were hungry they would stop at a good place and stay there a day or two and eat (and then them would) and take a rest. Then they would take up their journey and when they were tired they would stop again and etc. They will go to a good warm climate some birds walk some fly and some swim some wade. The storks are their leaders and they fly in form of the letter V. They follow rivers mountains and valleys and some birds only come and visit and some stay here always. The sea-gull stays here all winter and flies around the lake and [unclear: Bubell] Creek and the winter sparrows go and take all the nests that the summer birds have built and live",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Prose continues on scan 11. Place name before “Creek” is uncertain; verse and prose both checked. Small bird drawings are present.",
+        "Image-supported readings “He” and “In” replace the draft’s uncertain “It” and “On.” The uncertain creek-name reading is retained rather than silently replaced by the modern name Bubbly Creek."
+      ]
+    },
+    {
+      "number": 11,
+      "sourceFile": "migration-of-birds.md",
+      "text": "in them and when the summer birds come back in the spring they will have to go out and build another nest because the sparrows will not give them their nests back.\n\nOtto Rhein\n[Two bird drawings; faint show-through.]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and ending of the prose passage from scan 10."
+      ]
+    },
+    {
+      "number": 12,
+      "sourceFile": "erosion.md",
+      "text": "Erosion\n\nErosion is the wearing away of rock and soil by a constant stream of running water.\nErosion is caused by the water rushing against the rock and soil and carrying it away.\nErosion is greatest at the center part of its mouth. It is also great in many other places such as around the mountains and where the soil is loose and can easily be carried away.\nThere are a great many changes made by erosion such as, built land in some places and carries away soil in other places.\nThe value of erosion to farmers is that sometimes he looses land and sometimes he gains land and sometimes the river might overflow and do the farmer very much damage.\nThe erosion is of great value to the miners and they even make streams flow from the tops of mountains so as to catch any gold or silver if any is washed down. When erosion causes a flood, the working men and have more work to do good wages repairing all the damages done by the flood. The merchants can send their goods up the river in stead of by freight because it is cheaper. The damage that is done by erosion is fierce because",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends mid-sentence; scan 13 continues. Text is laid out around drawings of an eroded bank and flood scene."
+      ]
+    },
+    {
+      "number": 13,
+      "sourceFile": "erosion.md",
+      "text": "It carries away houses causes floods destroys land and does great many other damage.\nSome examples of erosion are the cutting [insertion: Columbia River] its passage passage to the Pacific ocean and the building up the southern states.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "The manuscript insertion “Columbia River” and repeated “passage” are visible; preserve both rather than silently normalize."
+      ]
+    },
+    {
+      "number": 14,
+      "sourceFile": "thermometer.md",
+      "text": "Thermometer\n\nThermometer is an instrument to measure temperature. It is made of alcohol [canceled word] and quick silver, wood glass and figures. The tube contains alcohol and quick silver. To find out the numbers and temperature, they had to find out the number of degrees it had. First they had steam and made it as hot as possible and put the thermometer in the steam and let it in until the chemicals could not rise any further. Then they marked that degree and that is supposed to be the highest degree. Then they let the thermometer cool and put it in freezing water, then they mark that degree and then let the water freeze as hard as possible and that is supposed to be the coldest degree and that is the way they graduate the thermometer, the hottest point is 212 degrees and the coldest point is about 60° below zero. There are many kinds of thermometers. The doctors have a small one for feverish people. The men who make cheese butter and other things. Then there are some for ice houses and some for soap factories and etc. I don't know of any factories in Chicago or any other cities.\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Several visible cancellations/overwriting; the manuscript's temperature statements are transcribed, not fact-checked."
+      ]
+    },
+    {
+      "number": 15,
+      "sourceFile": "ornaments.md",
+      "text": "Jan. 14, 1904\nOrnaments\n\nWe ornament things so as to make everything pleasing to the eye. There is no nation or tribe in the world, that does not decorate, or ornament. The savages decorate their faces, weapons, and clothes. The Egyptians were the first people in the world to ornament. The first ornaments that were made, were rude and simple, and they consisted of straight lines in all kinds of ways, next they learned how to make curves. They used to make their ornaments out of clay and stones, and used sharp sticks. For their patterns they used nature, such as flowers and etc. There were many other countries that started to ornament afterward, but Egypt was the first. The cup was first made from clay and they ornamented it by putting rims and flowers on it. They ornamented vases in all kinds shapes and ways. And afterward they started to cut ornaments in stone and wood. They cut the shape of people and animals. Afterwards ~~stone~~ iron was discovered, they could make better ornaments. Hundreds of years afterwards they had ornaments all over their houses, and today there are ornaments and decorations made of stone and wood in the front of our houses. The Japanese people are the most artistic people in the world.\n[Large ornamental flourish, page border, and small sketched examples of ornaments and objects.]\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Title is plural “Ornaments” on the page; the index lists the topic in singular. Retain the struck-through “stone.”",
+        "This page contains derogatory period language. It is retained as manuscript evidence, not adopted as the archive’s descriptive voice."
+      ]
+    },
+    {
+      "number": 16,
+      "sourceFile": "personal-appearance.md",
+      "text": "Personal Appearance · April 5, 1904\n\nMany a boy or girl has applied for a position and [unclear: ... to secure it] would be astonished to learn why he has failed, but unfortunately for him not one employer out of a hundred will tell just what it was that kept him from securing the position.\n\nIt may have been an unwashed hand or worse still an unwashed ear; it may have been dirty (color) collar or a cigarette., it may have been a shifting of the eye or shuffling of the feet, but ten to one if the boy or girl knew exactly what the trouble was it would never be corrected. People with habits of that sort seldom correct them. They call the objecting employer a crank, and let it stop at that.\n\nBut it does not stop at that. They presently find that every good business man is a crank, on one or more of the subjects mentioned. The fact of the matter is that employers have their eyes wide open bright, energetic young people who can be absolutely depended upon; but that most of them know that the ill-kept or slouchy young fellow who smokes cigarettes and can't look people in the eye, is a poor sort of an article to have around the place. They want to pay wages",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Sentence continues on scan 17. Opening clause remains uncertain; preserve visible parenthetical “(color)” and punctuation."
+      ]
+    },
+    {
+      "number": 17,
+      "sourceFile": "personal-appearance.md",
+      "text": "to people who can be relied upon and it takes a clear eye and a neat person to make the right impression upon a good business man.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and end of scan 16 text."
+      ]
+    },
+    {
+      "number": 18,
+      "sourceFile": "lobo.md",
+      "text": "Currumpaw Pack\nOtto Rhein\n\nThere was once upon a time in the Currumpaw valley a famous wolves called Currumpaw Pack. The leader of this pack was a great big strong wolf called Lobo. He had five followers who would obey all his orders at the moment. Old Lobo had a different kind of a howl than any other wolf and you could tell him at any distance. This band used to go out everyday killing cattle and sheep. They used to kill very many sheep but they would never eat them and only kill them to amuse themselves. He killed nice heifers which they liked to eat best. The cattle owners were very angry at this and tried to capture the band but everything they did failed and the wolves would still come and kill the\n[Drawings of wolves and map labeled “New Mexico”; one wolf is labeled “Howling Wolf.”]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends “kill the”; continuation is scan 19. Page has complex layout; labels and narrative should remain distinct."
+      ]
+    },
+    {
+      "number": 19,
+      "sourceFile": "lobo.md",
+      "text": "the cattle. They bought poison and that all failed. So they had money that they would give to the one who caught the pack and one day a number of men came from another state with a lot of dogs but the time when they started everything went on well but when they began the chase the wolves were chased. The ~~dogs~~ wolves turned on the dogs and killed a great number of dogs and ~~for the~~ escaped into the mountains in the evening when the dogs returned there where only six dogs. The ~~dogs~~ men were much disappointed tried to trap and poison them but all this failed. Then a larger sum of money was set on old Lobo's head and then a number of cowboys came up and said they could catch them by lassoing trapping poisoning them but all this failed and they were doing their old tricks killing cattle.\nThen a man named Thompson [margin/drawing text partly legible: “man to help the Pack,” “whole year,” “catch them,” “get ten thousand.”]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Struck-through/corrected words are present; marginal writing around the cowboy drawing is only partly readable and should not be treated as fully transcribed. Continues on scan 20."
+      ]
+    },
+    {
+      "number": 20,
+      "sourceFile": "lobo.md",
+      "text": "Lobo\n[dollars if he could capture them.] He tried all kinds of traps and set them in all ways but old Lobo was to wise for them. But one day they noticed that one of the wolves was going at head of the leader. One day as they were going to inspect their traps they saw a beautiful white wolf in one of the traps, and this wolf was Blanka a mate of Lobo. But while they were taking her home she escaped but she ran ~~up~~ between a small mountain where she fell and she soon died. Then they took her home and used her the next day to catch the rest of the pack. The old wolf was heard that night howling about the house and trying to rescue Blanka. The next they had all the traps in order and made the imprints of Blanka in the sand around the traps. In the night old Lobo went all over looking for Blanka. He happened to see the imprints of Blanka and he thought he could find her [crossed out/unclear].",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Text begins with the completion of the reward amount from scan 19. A canceled word follows “find her”; reading is unresolved."
+      ]
+    },
+    {
+      "number": 21,
+      "sourceFile": "lobo.md",
+      "text": "sure. He smelt around all at once he stepped on one of the traps and alas there was old Lobo just like a bird in a cage. The next morning when they went to inspect the traps there stood old Lobo in the trap staring at the men. They then lassoed Lobo and brought him home. They tied him on a post and gave him a good meal but he did not eat it. They then left him out all night and the next morning old Lobo was dead. They next dug a grave and put Lobo and Blanka together. The other wolves escaped and they never heard of them afterward.\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and ending of the story."
+      ]
+    },
+    {
+      "number": 22,
+      "sourceFile": "edward-vii.md",
+      "text": "Not words but deeds.\nOtto Rhein · Feb. 10, 1904 · Room 1\nEdward VII\nKing of Great Britain and Emperor of India. He was born in 1841. He was made Prince of Wales at the (age) age of one and a half years. His mother named him Albert Edward, because her husband's name was Albert. He chose to be called Edward VII, because there was never a king by the name of Albert, and he wanted his father to be called Albert the good. At the age of five he had a noted bishop for teacher. He also received a kingly education. At the age of 15 he traveled through France. A few months later he traveled through (France) Europe. He made acquaintances and learned all he could about other countries. When he was 18 he visited Canada. In 1860 he visited the United States and the same year Chicago. The streets were unpaved and houses rude. After being in Chicago he went out West on a hunting trip. Afterward he visited Washington's tomb at Mt. Vernon, where he planted a chestnut tree near the tomb. Then he next visited Central Park in New York where he planted two more trees, one an English oak and the other an American Elm. In 1863 he married Alexandra of Denmark, a beautiful accomplished woman. She was beloved by the whole English nation. He has visited China and many other countries. He was a student at Cambridge and Oxford and his education and",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Date Feb. 10, 1904 is clearly written. The surviving scan ends mid-sentence at “and”; no continuation appears in the supplied run. Preserve manuscript statements without historical correction."
+      ]
+    },
+    {
+      "number": 23,
+      "sourceFile": "home-sweet-home.md",
+      "text": "Feb 26 '04\nHome. Sweet Home.\n[Handwritten musical notation on a staff; notes not transcribed.]\nHome, home sweet, sweet, home! There's no place like home,\nThere's no place like home\n[A house is drawn beneath the music.]\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Music and house drawing checked; musical pitches are outside this text derivative."
+      ]
+    },
+    {
+      "number": 24,
+      "sourceFile": "marlborough.md",
+      "text": "Otto Rhein · Jan. 25 '04 · Room 1\nMarlborough\n\nJ. Churchill was made duke of Marlborough by James II. He was born in England June 24 1650. His parents were poor and he had to go to when he was very young. He was a power, well-built soldier, and a statesman. He was educated at St. Paul's school. He entered the army when he was only 16 years of age. He was every year promoted from soldier to general etc. He married a rich, beautiful young lady, named Sara Jennings. She was a very good friend of Anne and this gave Marlborough a great more of influence. He was a traitor (and) unkind, untruthful to his men and James. He was the best general in England at that time and he never lost a battle. He helped to win in Queen Anne's war. His greatest battle he won was Blenheim. He led the Dutch and English armies against the French, Bavarians and Spanish armies, and he won this battle. Blenheim is in Germany. The castle of Blenheim was built in his honor, of his great leadership. When the money for the soldiers was sent to him he spent it for food etc., instead of giving it to the soldiers. But he spent most of his life in the service of his country. The present Duke of Marlborough married a rich American girl by the name of Vanderbilt. He is a soldier",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Date Jan. 25, 1904 is clear. Text ends “He is a soldier” at the scan edge; no continuation in supplied scans."
+      ]
+    },
+    {
+      "number": 25,
+      "sourceFile": "thanksgiving.md",
+      "text": "Thanksgiving. 1903.\n\nThe old English feast of Harvest Home corresponds to our Thanksgiving. Thanksgiving has been ~~in~~ always in some way by the English speaking nation. The Pilgrims in New England after some special blessing appointed and kept Thanksgiving. The custom passed from the East to the West and very slowly to the South. The Governor of each state appointed a convenient day for his own state, with no regard to other states. This custom made the day of little importance as a national day.\n\nIn Eighteen hundred and sixty three Pres. Lincoln thought would be a very nice thing to return thanks to God for the many victories of the Union Army so he appointed the last Thursday in November to be a Thanksgiving Day. He requested that all the people in the U.S. assemble in their churches and in due form and in a solemn manner give thanks to God for past and asked him for continued blessings. Since Eighteen hundred sixty three. Each last Thursday in November have been kept as a Thanksgiving Day. The custom is for the President to issue a Thanksgiving proclamation, then the Governor of each state writes a proclamation.\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "This is the historical Thanksgiving essay page; visible cancellation is retained. The next scan is a distinct personal account."
+      ]
+    },
+    {
+      "number": 26,
+      "sourceFile": "thanksgiving.md",
+      "text": "How I spend my Thanksgiving\n\nIn the morning I play marbles and other games, or if I have my wood or coal in I will do that first. Sometimes I go to my Grandfather's for an hour and have some fun there then about 11.30 A.M. You would sure find me home waiting for some Turkey. Then I go to the White Sox Base Ball Park and watch the rough players playing their Game of the Year for to see which team is the champion of Chicago. Then I would play out side till it is so dark that I can't play then I stay in the house and play a few games then I read a few books till 9 30 than I go to bed. And that is the way I spend my (vacation) Thanksgiving.\nOtto Rhein\n[Small bed drawing below the text.]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Parenthetical “vacation” is visible as a canceled/replaced word; preserve it."
+      ]
+    },
+    {
+      "number": 27,
+      "sourceFile": "sports.md",
+      "text": "Sports\n\nSports are games of frolic and mirth. We have to have sports because if we did not have games we would be unhappy and always be doing wrong. We have many winter sports such as skating, sleighing, hunting, snow balling, making snow-men forts and houses, basket ball and indoor base-ball. Sports are of great advantage. They make us happy livelier willing to work strenghten muscles feet legs and the whole body.\n\nThe country children have not by the same children as the city children do. Some of their sports are skating, hunting, hauling lumber, coasting, snow-balling and making snow-balls and men. They have large hills and can easily slide down. They can skate and ride to school. The city children have to go to public grounds to go skating. The best winter sport that I like to do best is skating\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "The final sentence has no visible terminal punctuation."
+      ]
+    },
+    {
+      "number": 28,
+      "sourceFile": "christmas.md",
+      "text": "Otto Rhein · Dec. 21st 03 · Room 1\nChristmas\n\nMost little boys\nGet a bushel of toys\nHorses and wagons and bugles and\ndrums Boxes of trucks—\nMy but they're happy when Santa\nclaus comes.\n\nI'd like 'em too—\nNow wouldn't you?\nDon't get 'em through—and I'm good\nas can be\nHe must forgot\nI'm waiting yet.\nGives 'em away before coming to me.\n\nFor somehow, not only for Christmas\nBut all the long year through\nThe joy that you give to others is the joy\nthat comes back to you;\nAnd the more you spend in blessing the poor\nAnd the lonely and sad\nThe more of your hearts [unclear: blessing?] returns",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Verse continues on scan 29; first page has toy/landscape drawings. Preserve lineation and uncertain word."
+      ]
+    },
+    {
+      "number": 29,
+      "sourceFile": "christmas.md",
+      "text": "to make you glad.\n[Long leafy vine border.]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and end of the verse."
+      ]
+    },
+    {
+      "number": 30,
+      "sourceFile": "politics.md",
+      "text": "Politics · Otto Rhein · Mar. 8, 1904\n1904\n\nThe Presidential conventions of 1904 will be held at St. Louis and Chicago.\n\nThey have the conventions to choose the men they want to run for president and discuss all the political questions.\n\nThe conventions are called by a committee called the Central Committee, whose duty is to appoint the time for the conventions. They [unclear: usually?] let the different parties know a few months beforehand when they will have their conventions.\n\nThe Democrats have their conventions in St. Louis in August, and the Republicans have their convention in Chicago June.\n\nThey have their conventions so early because to make their platform, to [unclear: donate?] when they have are going to have their mass meetings etc.,\n\nThe platform is the agreements and promises that each party makes.\n\nCity is chosen by the United States committee. The probable candidates will be Roosevelt & W. R. Hearst.\n[Margin: cartoons/labels include “1904 Polling,” “Vote for Hearst,” and “Mass Meeting”; remaining wording unclear.]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Cartoon labels are only partly legible; do not expand their unclear wording."
+      ]
+    },
+    {
+      "number": 31,
+      "sourceFile": "18-spring.md",
+      "text": "Spring · March 3\n[Framed drawing of a house and garden beneath a sun; margin drawings include birds, plants, people, a tree, and a plow team.]\n\nSpring is the first season of the year. It comes on the 21st of March. (I think) Spring is the best season of the year, because of the best weather.\n\nIn Spring we have warm weather, and the temperature is neither to cold or to hot.\n\nThe ground and ice is thawing and the flowers and trees are awakening. The farmers are plowing the fields and putting his things in order. The cattle are in the pastures and all the animals are shedding their winter coats, and are running around more lively than before.\n\nThe insects have come out of the winter homes and are looking for things to eat and are preparing for their summer homes. The birds have come from the south and are building nests, and are enjoying the Spring weather.\n\nThe stores are putting away their winter stocks and are putting their Spring goods on sale. The factories are manufacturing Spring goods and the people are house cleaning and putting a",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends mid-phrase “putting a”; scan 32 begins “way their winter clothing.” Visible date is March 3, with no year written."
+      ]
+    },
+    {
+      "number": 32,
+      "sourceFile": "18-spring.md",
+      "text": "way their winter clothing and are getting out their Spring clothing, and storing away their heaters etc.\n\nThe Spring clothes are lighter than the winter clothes, and are of a gayer color.\n\nIn Spring we feel better than any other season because the wind is cool and the air is pure and we wear loose clothing and play marbles and many other nice games.\n\nWe have many plans in Spring such as making a garden and hauling [unclear: “saw soil”?] soil for the garden and repair all things that are out of order.\n\nThese are many beauties of Spring such as the singing of birds, blooming of flowers and blossoming of trees, the warm weather and many other beautiful things.\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and ending of scan 31. Gardening phrase remains uncertain; retain supplied uncertainty."
+      ]
+    },
+    {
+      "number": 33,
+      "sourceFile": "19-easter.md",
+      "text": "Easter Greeting · Mar. 31 '04\n[Watercolor flowers border the page; birds, a cross, and colored eggs decorate the composition. Initials “M.U.S.A.” appear near the top; their meaning is uncertain.]\n\nWe celebrate Easter because God arose from the dead as a live man.\n\nEaster occur on the first Sunday after the first full moon after the vernal equinox. Easter does not occur on the same day because the first Sunday after the first full moon after the vernal equinox does not fall on the same date every year.\n\nAt Easter time everything springs to live everything is up stirring around and people are going to church.\n\nLilies and eggs are the emblems used for for Easter and because they spring to live and are so pure.\n\nThe flowers trees, buds, and plants of all kinds spring to new life or resurrect.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Single illustrated page; retain unusual spellings/repetitions and uncertain initials without expansion."
+      ]
+    },
+    {
+      "number": 34,
+      "sourceFile": "20-life-saving-service.md",
+      "text": "A Visit to Jackson Park Life Saving Station · May 19\n[Sketches of equipment and a breeches-buoy rescue drill accompany the account.]\n\nWe went to the Jackson Park Life Saving Station. We first got permission to go from Mr McDonald and then from the Captain of the Station. He started at 7:45 A.M. and arrived at that Station at 8:15. Joseph Brett and I went together on ~~one~~ our bicycles. We went from 39th and State to Grand Boulevard 51st to Cornell and then to Station. On our way we saw ~~a~~ men building a Washington Monument, beautiful birds, flowers and trees. The rain sprinkled at some moments and ceased. The Park was very pleasant and we had a fine time. We found the life saving house at once and we did not have to look for it. The crew consisted of 8 men and a Captain. The first thing that was done by the men was to ~~the~~ take the canon to the shore. They had a high frame work in the lake.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends after “lake”; the account continues on scan 35. Preserve deletions."
+      ]
+    },
+    {
+      "number": 35,
+      "sourceFile": "20-life-saving-service.md",
+      "text": "The next thing they did was to shoot a canon with a small line in its fast-end to a large rope. Then they reeled a long line of rope from the wagon and sent it up to the mast. Then they put up another frame work on shore and tightened the rope over the frame work with a double crank. When rope was tightened they brought a wrecked sailor to the shore in a breeches buoy.\n\nFrom the boat house they got a life boat ready and launched it and with rowing in the lake. We ran down sand and rocky landings to watch the boat. They ~~rowed~~ moved very preciously and orderly by wreck. We also heard the Captain give descriptions of the life boats and life savers work. He also explained the method of talking at a great long distance at sea and between boats in a thousand different messages may be sent with a few signal flags. Captain [unclear: name appears to read “Sunniger”] was very obliging in inviting us to the House.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation; captain's name remains uncertain. Sketch labels include “Breeches Buoy.”"
+      ]
+    },
+    {
+      "number": 36,
+      "sourceFile": "21-us-grant.md",
+      "text": "U.S. Grant\n[Small house drawing beneath heading; crossed flags and star emblems above.]\n\nGen. U.S. Grant was born in Pt. Pleasant Ohio in 1822. He was the 18th president of the U.S. He was the oldest of 6 children and only had a common school education.\n\nAt the age of 17 he went to West Point and in 4 yrs he was at the middle of the class.\n\nHe was very fond of mathematics and fine horses. He did not like farming, real estate and store keeping.\n\nHe first served as a common soldier in U.S. Army. He was made captain during the Mexican War.\n\nHe next entered Civil War as a col and fought the battles of Belmont, Donelson Henry, Pittsburg Landing then carried campaign through Tenn and N. Miss and fought battles of Chattanooga and Corinth and the campaign ended with capture of Vicksburg July 4 1863. He was then called to Washington Congress made him commander of entire army and instructed him to capture Richmond. He then fought battles of Cold Harbor",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends mid-list at “Cold Harbor”; scan 37 continues. Keep algebraically terse abbreviations as written."
+      ]
+    },
+    {
+      "number": 37,
+      "sourceFile": "21-us-grant.md",
+      "text": "Spottsylvania, Petersburg, and received surrender of Lee April 9 1864.\n\nHis brilliant strategy at Pittsburg and Chattanooga and Richmond made him one of the greatest military leaders of the age. His iron will, good judgement never fail him in danger.\n\nHe was honest, pure, gentle and high sense of duty and patriotism. He was twice elected president.\n\nHe also made a trip around the world and received great honors.\n\nAll the world reveres the name of U.S. Grant.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and conclusion."
+      ]
+    },
+    {
+      "number": 38,
+      "sourceFile": "22-patriotism.md",
+      "text": "Ap. May 5, '04\nPatriotism\n[Crossed flags drawing.]\n\nPatriotism is the fight for right against wrong. Everybody [crossed-out word] can show some way of patriotism or be a patriot.\n\nA man can be a patriot by going to war, obey all the laws of his country, seeing that his part of city is kept orderly, be good to ~~all~~ his family and relatives and love his country very much.\n\nA woman can be a patriot by serving in army as a nurse, obey all her country laws have the home orderly, send her children to school be kind to her family and relatives, keep peace with all her neighbors and love her country.\n\nA boy or girl can be patriotic by obey all the laws, going to school, keep peace with their comrades, obey their parents and show all the love for their country as they can.\n\nPeople should be patriotic because it helps their country in every way.\n\nIn the Revolutionary war every man was ready to fight for their own rule against England. There were many great patriots in the war. Among them was George Washington who was at the head of army, and was made first president of the United States. All the men who signed the Declaration of Independence were great patriots",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends after “great patriots”; scan 39 continues with another section. Preserve the crossed-out words."
+      ]
+    },
+    {
+      "number": 39,
+      "sourceFile": "22-patriotism.md",
+      "text": "Patriotism\n\nAll the men and women who were in the Civil War were patriots. Some of the great ones were U.S. Grant, Gen Sherman, Gen Meade, Gen Sheridan, Gen Halleck, Gen McClellan and Gen Burnside.\n\nSome rich men and women are patriots. Mr Carnegie a very rich man shows his patriotism by giving libraries to the people. Other rich people give money to the poor.\n\nThe policemen and firemen show a great deal of patriotism. The policeman keep order and go through many dangerous affairs. The firemen go into burning houses and save people and as much property as ~~[crossed-out word]~~ possible.\n\nThe only way to be patriotic is to do all that is said on this paper.\nOtto Rhein · Room:",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and ending; “Room:” is left incomplete in the manuscript."
+      ]
+    },
+    {
+      "number": 40,
+      "sourceFile": "23-arbor-day.md",
+      "text": "Arbor Day\n[Small stand of trees drawn beneath heading.]\n\nArbor Day is a day we have once a year to plant trees.\n\nIt was originated by Gov Morton of Nebraska in 1872 because there were no trees in Nebraska at that time and he thought it wise to plant trees.\n\nHe appointed Arbor day on 22nd of April because his birthday was at that time.\n\nOn the first Arbor day the people of Nebraska planted 1,000,000 trees.\n\nThe Gov said on the first Arbor day that he would give to the man who would plant the most trees would get $25.00 worth books.\n\nArbor day was afterward observed by most of other states and territories.\n\nIn the country schools the boys and girls go on arbor day in the school yard and plant trees.\n\nTrees are of great value to people, 1st they produce fruit 2nd shade, 3 lumber and for people to hide in when in danger.\n\nTrees are of great value to animals, 1st they have the homes of birds, snakes, bugs, 2nd they hide the wild animals when they",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Text breaks mid-sentence after “when they”; continuation appears on scan 41."
+      ]
+    },
+    {
+      "number": 41,
+      "sourceFile": "23-arbor-day.md",
+      "text": "want to pounce on other animals that are on foot, produce fruit and shade.\nThere are many food trees such as cocoanut, breadstuff all kinds of nut trees and fruit trees.\nThere are some trees that produce medicine such as olive ect.\nTrees always make beautiful shade.\n\nBurgoyne [unclear surname/wording]\nAt",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "The closing attribution/sign-off is difficult to read; the visible name resembles “Burgoyne” and a separate “At.” Do not present as a certain signature."
+      ]
+    },
+    {
+      "number": 42,
+      "sourceFile": "24-field-museum.md",
+      "text": "Our Visit to Field Museum\n\nThe class of '04 went Thursday afternoon May 25 to Field Museum. It was a very fine (time) day. The sun was shining and it was nice and warm.\n\nWe saw many ornaments and utensils which were taken from very ancient buried cities, but these utensils and ornaments were models of the thing taken from the cities. Some parts of the things are similar to those we have now.\n\nThere were statues of labor, industry, liberty, blacksmith, animals and men.\n\nThere were different kinds of Indians such as Alaskan, Mexican, South American and United States. These Indians were at work at different things. Some were washing, breaking stones, grinding corn, fixing up altars, making bows and arrows, making ~~pot~~ pottery, weaving and fighting.\n\nI also saw many kinds of Illinois trees which were handsomely polished.\n\nThere were ~~[struck word]~~ many kinds of gold and silver ore and jewels ect. Some gold was there just as taken from ground and as it was polished, there was also zinc, copper, brass, diamonds, coal, oil and many other things that are dug up from earth.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "This page ends after “earth.” Text continues on scan 43. “Time” and other minor struck words are visible.",
+        "The historical text describes Indigenous peoples through period museum displays; its terminology is preserved as evidence, not used as current descriptive language."
+      ]
+    },
+    {
+      "number": 43,
+      "sourceFile": "24-field-museum.md",
+      "text": "I also saw many kinds of [unclear: “fur”?] birds that come from all zones. There was also wild and domestic animals [unclear: “would”] come from all over the world. There were some beautiful butterflies. Most of these creatures were in families. I also saw the chicken as it comes from the egg and all the process.\n\nThere was all kinds of tobacco and rope. There was beautiful shells, the imprint in stone of many fish. There were bones of many people and animals. There were old time boats and implements of war that the old timers used to have.\n\nAfterward I went out boat riding and came home at 6 o'clock P.M.\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and conclusion; uncertain words remain marked."
+      ]
+    },
+    {
+      "number": 44,
+      "sourceFile": "25-louisiana-purchase.md",
+      "text": "Otto Rhein\nLouisiana Purchase\n\nThe Louisiana Purchase of which the St. Louis Fair commemorates the 100 anniversary was the acquiring by the U.S. from Napoleon of France of all the land west of Miss. River north of Texas, east Rocky Mts. Out of this land have been carved Ok Ter. and Ter. La. Mo. Iowa, N and S Dakota, Mont and Idaho.\n\nNapoleon was hard pressed for money and the U.S. paid the absurd sum of $15,000,000. The treaty was signed April 30 1803. This purchase which gave to the U.S. over 1,000,000 sq miles of territory and full control of Miss River. This was Jefferson's greatest act during his administration.\n\nThe St. Louis Fair contains 1240 acres. The grounds are twice as large as Chicago Fair 4 times as large as Paris Fair. The grounds are 2 x 1 mile. The cost will be $50,000,000. St. Louis gave $10,000,000. Thirty-six nations will take displays. The U.S. bldg. cost 500,000. There are 8 palacial bldgs for display of industry. The place of agriculture covers 19 acres, live stock grounds over 37 acres. The Fair was opened Apr 30 1904. Pres. Roosevelt was notified when to press button, and as soon as he touched the button The fair begins.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Single page; text ends with “The fair begins.” Preserve abbreviations and spellings as written."
+      ]
+    },
+    {
+      "number": 45,
+      "sourceFile": null,
+      "text": "[Description, not a transcription: Two long, narrow fabric strips lie side by side, one orange and one very dark blue/black. Both are frayed at the ends. No writing is visible.]",
+      "kind": "description",
+      "comparison": "image-checked",
+      "notes": [
+        "No handwritten story text on the ribbon insert."
+      ]
+    },
+    {
+      "number": 46,
+      "sourceFile": "flags.md",
+      "text": "Our Flag\n[Illustrations of a shield and three flags. Captions include “Flag of the United States 1777,” “Present Flag,” and “Flag of the United Colonies.” Otto Rhein written at upper right.]\n\nWe had many kinds of flags during the Colonial War such as Union Jack, Pine Tree, and Rattle snake. At the Battle of Bunker Hill [struck-through word illegible] and Lexington we did not have a flag. Congress in June 14 1777 adopted the stars and stripes. The resolution was that the flag of the United States of America be thirteen stripes alternate red and white. That the Union be a bright blue field with a new constellation. Gen Washington took a pattern of the flag to Betsy Ross in Philadelphia and asked her to make one. She suggested the star be changed from six to five points. She continued to make flags for many years. Paul Jones on Ranger hoisted first",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends on “first”; continuation is scan 47. Text is positioned around drawings; one word following “Bunker Hill” is struck through and illegible."
+      ]
+    },
+    {
+      "number": 47,
+      "sourceFile": "flags.md",
+      "text": "Our\nflag. John Adams suggested the stars first arranged in a circle after a few years in a large star. Flags in War Dept have stars in circle. The true flag of today has 13 stripes alternate red and white and 45 stars in a blue field. Stars are arranged in 8 + 7 alternate parallel lines. This leaves 3 vacant places for new states and add 3 new stars. These new stars are put in on the next 4th of July. The red means courage, blue honor & truth, and white purity. There are many beautiful songs and poems for our flag. President Jackson was buried with the flag around him and the constitution on his breast.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and ending; preserve wording and numbers as written, without historical correction."
+      ]
+    },
+    {
+      "number": 48,
+      "sourceFile": "evangeline.md",
+      "text": "Evangeline\n\nAcadia is a small land around the New Foundland. France used to own Acadia but a war between France and England made it an English Province at the time of George III. The people of Acadia who were mostly French had their farms and crops in good shape when the king sent out a boat with soldiers to take away the people. The boat was at the harbor for four days and the people did not know why it came. One day the captain of the ship told them all to gather at the churchyard and he told them that they must come with him that the majesty told him to do so. Among these people was a young lady and man who were to be married the next night. Evangeline and ~~to~~ Basil. They were separated and put on different boats and sent to all parts of United States. This young man and lady were looking for each other till they were grey haired and one day she found him sick at a hospital in Pennsylvania but still they always would of looked for each other till they would die.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "The name Basil is preceded by a struck-through “to.” The draft narrative is copied as written, not normalized against the source work."
+      ]
+    },
+    {
+      "number": 49,
+      "sourceFile": "evangeline.md",
+      "text": "This is the forest Primeval. The murmuring\npines and hemlocks\nBearded with moss, and in garments green\nindistinct in the twilight\nStand like Druids of eld, with voices sad\nand prophetic\nStand like harpers hoar, with beards\nthat rest on their bosoms.",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Verse copied on a separate page; preserve line breaks as visible."
+      ]
+    },
+    {
+      "number": 50,
+      "sourceFile": "normal-school.md",
+      "text": "N.T.S.A. · Room · May 18\nNormal School\n[Two exercise-equipment drawings.]\n\nWhen our class went to the Normal School last week I saw many beautiful things. I saw the ladies who were learning to be teachers swinging clubs, doing hand, foot and dumbell exercises. They ran all around the floor several times untill they were tired and then they would take a rest. They danced, jumped and swung dumbells at one exercise. I also saw boys and girls who were about in 6 grade sing songs some of the songs were Ein Yedger Sang, und ein Fogel sang in German. I was not in the room when the performance began and so that was all I saw in the room. I also saw the ladies working in the carpenter shop. I saw many kinds of wood stones shells ect., in some cases which I suppose where brought by the ladies. I also saw the new building that was built for the ladies. These ladies were learning to be teachers and they will have to stay there 4 yrs before they will become teachers. When they were",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Page ends mid-sentence, continuing on scan 51; preserve the unexpanded initials."
+      ]
+    },
+    {
+      "number": 51,
+      "sourceFile": "normal-school.md",
+      "text": "doing their exercises they wore blue suits something like sailor suits and wore bloomers. I also saw the beautiful surroundings and round all around the place. I enjoyed the place very much and I would see it over again.\nOtto Rhein",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Continuation and conclusion; signature appears below the text."
+      ]
+    },
+    {
+      "number": 52,
+      "sourceFile": "algebra.md",
+      "text": "Otto Rhein\n[Algebra workings in reading order. Fraction bars use slash notation; exercise labels and prose layout notes are editorial.]\n\n[1. Combining terms:]\n\na + 6b + 3c\n-4a - 6b + 3c + 8d\n 3a\n-3a       + 2c + 8d\n----------------------\n-3a + 8c + 8d\n\n[The result is repeated in the right-hand column as -3a + 8c + 8d.]\n\n[2. Division:]\n\n(x⁴ - y⁴) ÷ (x - y)\n= x³ + x²y + xy² + y³\n\nLong-division subtractions, in order:\nx⁴ - x³y\nx³y - y⁴\nx³y - x²y²\nx²y² - y⁴\nx²y² - xy³\nxy³ - y⁴\nxy³ - y⁴\n\n[3. Multiplication check:]\n\nx³ + x²y + xy² + y³\n                 x - y\nx⁴ + x³y + x²y² + xy³\n    - x³y - x²y² - xy³ - y⁴\nx⁴ - y⁴\n\n[4. Factoring:]\n\na² + 7a + 6 = (a + 6)(a + 1)\ny² + 4y - 12 = (y + 6)(y - 2)\nb² - 4b - 12 = (b - 6)(b + 2)\ny² - 8y - 12 = (y - 6)(y - 2)\na² - 2a + b² = (a + b)²\n4x² - 8xy + 4y² = (2x - 2y)²\n\n[5. Simultaneous equations and solution:]\n\n(a) 4x/5 + 2y/3 = 24 4/5\n(b) 3x/7 - 5y/6 = -9\n\nC.O.F. 12x + 10y = 372       (a)\n       18x - 35y = -378      (b)\n\n(a × 3) 36x + 30y = 1116\n(b × 2) 36x - 70y = -756\n        100y = 1872\n        y = 1872/100 or 18 18/25\n\n12x + 10y = 372\n18x - 35y = -378\n(a × 7) 84x + 70y = 2604\n(b × 2) 36x - 70y = -756\n        120x = 1848\n        x = 1848/120 or 15 2/5\n\n[The right-hand column gives x = 15 2/5 and y = 18 18/25; the proof figures are faint.]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Layout-sensitive: the original is a ruled table with narrow work columns and a right answer/proof column. Exact alignment and some faint proof figures cannot be conveyed in plain text.",
+        "The full supplied workings are retained, including intermediate long-division and multiplication rows; equations have not been silently corrected."
+      ]
+    },
+    {
+      "number": 53,
+      "sourceFile": "algebra.md",
+      "text": "[Algebra workings in reading order. Fraction bars use slash notation; exercise labels and prose layout notes are editorial.]\n\n[6. ]\n\nx = Num\ny = Den\nx/y = Frac.\n\n(a) (x + 4)/y = 1/2\n(b) x/(y + 7) = 1/5\n\nC.O.F. 2x + 8 = y          (a)\n       5x = y + 7          (b)\n\n(a × 5) 10x - 5y = -40\n(b × 2) 10x - 2y = 14\n         -3y = -54\n         y = 54/3 or 18\n\nSub (b): 5x - 18 = 7\n         5x = 25\n         x = 25/5 or 5\n\nProof: 10 + 18 = 28\n       25 - 18 = 7\n\n[The right-hand column gives x = 5, y = 18.]\n\n[7. ]\n\nx = tens dig.\ny = units \"\nx + y = No.\n\n(a) 10x + y = 4(x + y)\n(b) 10x + y + 18 = 10y + x\n\nC.O.F. 10x + y = 4x + 4y\n       10x + y - x - 10y = -18\n       6x - 3y = 0\n       9x - 9y = 18\n\n(a × 3) 18x - 9y = 0\n(b × 2) 18x - 18y = -36\n        -9y = -36\n        y = 36/9 or 4\n        x = 2\n\nProof: 20 + 4 = 8 + 16\n       24 + 18 = 42\n\n[8. ]\n\n(a) x + y = 300\n(b) x - 30 = y + 30\n\nC.O.P. x + y = 300        (a)\n       x - y = 30 + 30    (b)\n\nU.    x + y = 300\n      x - y = 60\n(a - b) 2y = 240\n        y = 240/2 or 120\n\nSub (b): x = 120 + 60\n         x = 180\n\nProof: 180 + 120 = 300\n       180 - 120 = 60\n\n[The brief variable labels above exercise 8 are indistinct and are not transcribed.]",
+      "kind": "transcription",
+      "comparison": "image-checked",
+      "notes": [
+        "Layout-sensitive; some working/proof marks are faint, and labels over exercise 8 remain indistinct. Do not treat this plain-text layout as a facsimile.",
+        "The full supplied workings are retained, including intermediate long-division and multiplication rows; equations have not been silently corrected."
+      ]
+    },
+    {
+      "number": 54,
+      "sourceFile": "back-cover.md",
+      "text": "[A large ornamental capital “R” is drawn near the center of the page; no other legible writing.]",
+      "kind": "description",
+      "comparison": "image-checked",
+      "notes": [
+        "Description of the visible non-prose mark; no continuous text."
+      ]
+    }
+  ]
+}

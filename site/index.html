@@ -48,7 +48,7 @@
       <section class="archive-facts" aria-label="Archive at a glance">
         <div><strong>54</strong><span>digitized page scans</span></div>
         <div><strong>29</strong><span>indexed topics represented</span></div>
-        <div><strong>38</strong><span>selected public references</span></div>
+        <div><strong>40</strong><span>selected public references</span></div>
         <p>One index topic, “Riddle,” is not present in the surviving scans.</p>
       </section>
 
@@ -63,14 +63,15 @@
 
         <div class="browser-controls" id="browser-controls">
           <label class="search-box">
-            <span class="visually-hidden">Search writings, places, and historical context</span>
+            <span class="visually-hidden">Search writings, transcriptions, places, and historical context</span>
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="search" type="search" placeholder="Search a title, place, person, or year">
+            <input id="search" type="search" placeholder="Search text, a title, place, person, or year">
             <kbd>/</kbd>
           </label>
           <div class="filter-row" id="filter-row" aria-label="Filter writings"></div>
         </div>
 
+        <p id="transcription-notice" class="transcription-warning" role="status" hidden></p>
         <div id="view-content" aria-live="polite"></div>
       </section>
     </main>
@@ -91,15 +92,19 @@
 
     <dialog id="image-dialog" class="image-dialog" aria-label="Scanned page viewer">
       <button class="image-dialog-close" type="button" aria-label="Close scanned page">×</button>
-      <figure>
-        <div class="scan-viewport">
-          <button id="scan-zoom" class="scan-zoom" type="button" aria-label="Zoom in on scanned page" aria-pressed="false" aria-describedby="scan-zoom-help" disabled>
-            <img id="large-scan" alt="">
-          </button>
-        </div>
-        <figcaption id="large-scan-caption"></figcaption>
-      </figure>
-      <p id="scan-zoom-help" class="scan-zoom-help">Click the image to zoom in. Scroll to explore; click again to fit the page.</p>
+      <div class="scan-reader">
+        <figure>
+          <div class="scan-viewport">
+            <button id="scan-zoom" class="scan-zoom" type="button" aria-label="Zoom in on scanned page" aria-pressed="false" aria-describedby="scan-zoom-help" disabled>
+              <img id="large-scan" alt="">
+            </button>
+          </div>
+          <figcaption id="large-scan-caption"></figcaption>
+          <p id="scan-zoom-help" class="scan-zoom-help">Click the image to zoom in. Scroll to explore; click again to fit the page.</p>
+        </figure>
+        <div id="large-transcription"></div>
+      </div>
+      <div id="scan-item-tools"></div>
     </dialog>
     <noscript><p class="noscript-note">Please enable JavaScript to browse the writings and scan viewer.</p></noscript>
   </body>

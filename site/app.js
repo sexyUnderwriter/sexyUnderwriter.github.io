@@ -11,7 +11,14 @@
   const filterRow = document.querySelector("#filter-row");
   const navButtons = [...document.querySelectorAll(".nav-link")];
   const sourceById = new Map(archive.sources.map((source) => [source.id, source]));
+  const pieceById = new Map(archive.pieces.map((piece) => [piece.id, piece]));
   let scans = [];
+  let transcriptionByScan = new Map();
+  let transcriptionError = "";
+  let transcriptionReviewDate = "";
+  let ready = false;
+  let currentPiece = null;
+  let currentScan = null;
   let activeView = "writings";
   let activeCategory = "All";
   let searchTerm = "";
@@ -32,6 +39,105 @@
   };
 
   const scansFor = (piece) => scans.filter((scan) => scan.section === piece.section);
+
+  const permalink = (piece, scan) => {
+    const url = new URL("./", location.href);
+    url.searchParams.set("item", piece.id);
+    if (scan) url.searchParams.set("scan", scan.number);
+    return url.href;
+  };
+
+  const makeItemTools = (piece, scan) => {
+    const tools = element("div", "item-tools");
+    const actions = element("div", "item-actions");
+    const url = permalink(piece, scan);
+    const link = element("a", "", "Permanent link");
+    link.href = url;
+    const copyLink = element("button", "", "Copy link");
+    copyLink.type = "button";
+    const toggle = element("button", "", "Cite this item");
+    toggle.type = "button";
+    const panel = element("div", "citation-panel");
+    panel.id = `citation-${piece.id}-${scan ? scan.number : "item"}`;
+    panel.hidden = true;
+    toggle.setAttribute("aria-controls", panel.id);
+    toggle.setAttribute("aria-expanded", "false");
+    const selectedScans = scan ? [scan] : scansFor(piece);
+    const scanLabel = selectedScans.length
+      ? `${selectedScans.length === 1 ? "Scan" : "Scans"} ${selectedScans.map((page) => page.number).join(", ")}`
+      : "No linked scans";
+    const citation = `Otto Rhein notebook, "${piece.title}". Notebook date: ${piece.date}. ${scanLabel}. Item ${piece.id}. Otto Rhein Family Archive. ${url}`;
+    const copyCitation = element("button", "", "Copy citation");
+    copyCitation.type = "button";
+    panel.append(
+      element("p", "citation-text", citation),
+      element("p", "citation-note", "This cites the notebook entry, not authorship of any quoted words or music."),
+      copyCitation
+    );
+    const status = element("p", "copy-status");
+    status.setAttribute("role", "status");
+    const showCitation = () => {
+      panel.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+    };
+    const copy = async (text, successMessage) => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable");
+        await navigator.clipboard.writeText(text);
+        status.textContent = successMessage;
+      } catch (error) {
+        console.warn("Could not copy archive citation or link:", error);
+        showCitation();
+        status.textContent = "Could not copy automatically. Select and copy the citation or URL shown above.";
+      }
+    };
+    toggle.addEventListener("click", () => {
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+    copyLink.addEventListener("click", () => copy(url, "Link copied."));
+    copyCitation.addEventListener("click", () => copy(citation, "Citation copied."));
+    actions.append(link, copyLink, toggle);
+    tools.append(actions, panel, status);
+    return tools;
+  };
+
+  const routeUrl = ({ view = "writings", item, scan } = {}) => {
+    const url = new URL(location.href);
+    ["view", "item", "scan"].forEach((key) => url.searchParams.delete(key));
+    if (view !== "writings") url.searchParams.set("view", view);
+    if (item) url.searchParams.set("item", item);
+    if (scan !== undefined) url.searchParams.set("scan", scan);
+    return url.href;
+  };
+
+  const navigate = (route) => {
+    const url = routeUrl(route);
+    if (url !== location.href) history.pushState({ ottoParent: location.href }, "", url);
+    applyRoute();
+  };
+
+  const closeTo = (route) => {
+    const url = routeUrl(route);
+    const target = new URL(url);
+    const parent = history.state?.ottoParent ? new URL(history.state.ottoParent) : null;
+    target.searchParams.sort();
+    parent?.searchParams.sort();
+    if (parent?.href === target.href) {
+      history.back();
+    } else {
+      history.replaceState(null, "", url);
+      applyRoute();
+    }
+  };
+
+  const closePiece = () => closeTo({ view: activeView });
+  const closeImage = () => closeTo({ view: activeView, item: currentPiece?.id });
+  const openPiece = (piece) => navigate({ view: activeView, item: piece.id });
+  const openImage = (scan) => {
+    const piece = archive.pieces.find((entry) => entry.section === scan.section);
+    navigate({ view: activeView, item: piece?.id, scan: scan.number });
+  };
 
   const statusLabel = (status) => {
     const label = element("span", `status-label ${status}`, status);
@@ -68,6 +174,54 @@
     return button;
   };
 
+  const makeReadingPanel = (scan, enlarged = false) => {
+    const panel = element("section", "transcription-panel");
+    if (enlarged) panel.tabIndex = 0;
+    const heading = element(enlarged ? "h2" : "h4", "", `Read scan ${scan.number}`);
+    heading.id = `reading-${enlarged ? "viewer" : "item"}-${scan.number}`;
+    panel.setAttribute("aria-labelledby", heading.id);
+    panel.append(heading);
+    if (transcriptionError) {
+      const notice = element("p", "transcription-warning", transcriptionError);
+      notice.setAttribute("role", "status");
+      panel.append(notice);
+      return panel;
+    }
+    const page = transcriptionByScan.get(scan.number);
+    if (!page) {
+      const notice = element("p", "transcription-warning", "No reading text is currently linked to this scan.");
+      notice.setAttribute("role", "status");
+      panel.append(notice);
+      return panel;
+    }
+    panel.append(element("p", "transcription-status", page.kind === "description" ? "Image description · not a text transcription" : "Draft transcription"));
+    const comparisons = {
+      "image-checked": "AI-assisted image comparison completed; human review pending.",
+      partial: "Partly compared against the image by an AI assistant; human review pending.",
+      "not-checked": "Not yet compared against this image; human review pending."
+    };
+    panel.append(element("p", "transcription-review", `${comparisons[page.comparison]} Review recorded ${readableDate(transcriptionReviewDate)}.`));
+    const text = element(scan.section === "29-algebra" ? "pre" : "div", "transcription-text");
+    if (scan.section === "29-algebra") {
+      text.tabIndex = 0;
+      text.setAttribute("aria-label", `Algebra reading text for scan ${scan.number}`);
+    }
+    page.text.split(/(~~[\s\S]+?~~)/g).forEach((part) => {
+      text.append(part.startsWith("~~") && part.endsWith("~~")
+        ? element("del", "", part.slice(2, -2))
+        : document.createTextNode(part));
+    });
+    panel.append(text);
+    if (page.notes.length) {
+      const notes = element("aside", "transcription-notes");
+      notes.setAttribute("aria-label", `Editorial notes for scan ${scan.number}`);
+      notes.append(element(enlarged ? "h3" : "h5", "", "Editorial notes"));
+      page.notes.forEach((note) => notes.append(element("p", "", note)));
+      panel.append(notes);
+    }
+    return panel;
+  };
+
   const resetZoom = () => {
     scanZoom.classList.remove("is-zoomed");
     scanZoom.style.removeProperty("width");
@@ -77,13 +231,16 @@
     scanViewport.scrollTo(0, 0);
   };
 
-  const openImage = (scan) => {
+  const renderImage = (scan, piece) => {
     resetZoom();
     scanZoom.disabled = true;
     largeScan.src = scan.path;
     largeScan.alt = `Original handwritten scan ${scan.number}`;
     document.querySelector("#large-scan-caption").textContent = `Original scan ${String(scan.number).padStart(2, "0")}`;
+    document.querySelector("#scan-item-tools").replaceChildren(makeItemTools(piece, scan));
+    document.querySelector("#large-transcription").replaceChildren(makeReadingPanel(scan, true));
     scanZoom.disabled = !largeScan.complete || !largeScan.naturalWidth;
+    imageDialog.scrollTop = 0;
     imageDialog.showModal();
   };
 
@@ -113,7 +270,7 @@
   });
   imageDialog.addEventListener("close", resetZoom);
 
-  const openPiece = (piece) => {
+  const renderPiece = (piece) => {
     dialogContent.replaceChildren();
 
     const heading = element("header", "dialog-heading");
@@ -124,15 +281,19 @@
       title,
       element("p", "", piece.summary)
     );
-    dialogContent.append(heading);
+    dialogContent.append(heading, makeItemTools(piece));
 
     const pageSection = element("section", "context-section");
-    pageSection.append(element("h3", "", "Original pages"));
-    pageSection.append(element("p", "scan-tip", "These are archival scans, not a transcription. Select a page to view it larger."));
+    pageSection.append(element("h3", "", "Pages and reading text"));
+    pageSection.append(element("p", "scan-tip", "Read the draft text beside each scan; select the image to enlarge it. Original spelling, period language, and historical errors are retained. Brackets and image descriptions are editorial; crossed-out text remains marked."));
     const pageGallery = element("div", "scan-gallery");
     const pieceScans = scansFor(piece);
     if (pieceScans.length) {
-      pieceScans.forEach((scan) => pageGallery.append(makeScanCard(scan)));
+      pieceScans.forEach((scan) => {
+        const reading = element("article", "page-reading");
+        reading.append(makeScanCard(scan), makeReadingPanel(scan));
+        pageGallery.append(reading);
+      });
       pageSection.append(pageGallery);
     } else {
       pageSection.append(element("p", "", "No scan is currently linked to this entry."));
@@ -160,7 +321,8 @@
       dialogContent.append(section);
     }
 
-    dialog.showModal();
+    dialog.scrollTop = 0;
+    if (!dialog.open) dialog.showModal();
   };
 
   const matchesSearch = (piece, query) => {
@@ -170,6 +332,7 @@
       piece.date,
       piece.category,
       piece.summary,
+      ...scansFor(piece).map((scan) => transcriptionByScan.get(scan.number)?.text || ""),
       ...piece.places.map((place) => `${place.name} ${place.status || ""}`),
       ...piece.context.flatMap((note) => [note.heading, note.text, note.status])
     ].join(" ").toLowerCase();
@@ -260,7 +423,7 @@
     content.replaceChildren();
     const rows = timelineRows().filter((row) => {
       const query = searchTerm;
-      return !query || `${row.date} ${row.label} ${row.detail} ${row.piece.title}`.toLowerCase().includes(query);
+      return !query || `${row.date} ${row.label} ${row.detail} ${row.piece?.title || ""}`.toLowerCase().includes(query);
     });
     if (!rows.length) {
       content.append(element("p", "empty-state", "No dates match that search."));
@@ -367,7 +530,8 @@
     const left = element("section");
     left.append(
       element("h3", "", "A note on the archive"),
-      element("p", "", "This collection presents the surviving handwritten pages as images, alongside a growing guide to the dates and places Otto mentions. The scans—not a typed transcription—remain the primary record."),
+      element("p", "", "This collection presents the surviving handwritten pages alongside draft reading text and a growing guide to the dates and places Otto mentions. The scans remain the primary record; transcriptions are reading aids, not independently human-verified editions."),
+      element("p", "", "The reading text preserves original wording, period language, and historical errors. Square brackets identify editorial descriptions or uncertain readings; canceled text is shown struck through. Each page states the extent of its AI-assisted image comparison, and editorial notes distinguish limits from the manuscript itself."),
       element("p", "", "The cover is dated June 24, 1904. Many pieces carry dates from 1903–1904, but not every legible date has been paired to a title in this preliminary index. Where a year or place is inferred, that uncertainty is made visible.")
     );
     const right = element("section");
@@ -423,7 +587,7 @@
   };
 
   const setView = (viewName) => {
-    if (!views[viewName]) return;
+    if (!Object.hasOwn(views, viewName)) return;
     activeView = viewName;
     navButtons.forEach((button) => {
       const active = button.dataset.view === activeView;
@@ -438,24 +602,96 @@
     }
   };
 
-  navButtons.forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
+  const readRoute = () => {
+    const params = new URL(location.href).searchParams;
+    const view = params.get("view") || "writings";
+    const invalid = (error) => ({ view: Object.hasOwn(views, view) ? view : "writings", error });
+    if (["view", "item", "scan"].some((key) => params.getAll(key).length > 1)) {
+      return invalid("This link contains duplicate archive identifiers.");
+    }
+    if (!Object.hasOwn(views, view)) return invalid("The requested archive view does not exist.");
+    let piece = params.has("item") ? pieceById.get(params.get("item")) : null;
+    if (params.has("item") && !piece) return invalid("The requested writing could not be found in this archive.");
+    let scan = null;
+    if (params.has("scan")) {
+      const number = params.get("scan");
+      scan = /^\d+$/.test(number) ? scans.find((page) => page.number === Number(number)) : null;
+      if (!scan) return invalid("The requested scan could not be found in this archive.");
+      if (piece && scan.section !== piece.section) return invalid("This scan does not belong to the requested writing.");
+      if (!piece) piece = archive.pieces.find((entry) => entry.section === scan.section);
+      if (!piece) return invalid("The requested scan is not linked to a writing.");
+    }
+    return { view, piece, scan };
+  };
+
+  const applyRoute = () => {
+    if (!ready) return;
+    const route = readRoute();
+    if (route.view !== activeView) setView(route.view);
+    if (route.error) {
+      console.warn("Invalid archive link:", route.error);
+      if (imageDialog.open) imageDialog.close();
+      currentScan = null;
+      currentPiece = null;
+      const heading = element("h2", "", "Archive link not found");
+      heading.id = "dialog-title";
+      const message = element("p", "", route.error);
+      message.setAttribute("role", "alert");
+      const browse = element("button", "", "Browse the writings");
+      browse.type = "button";
+      browse.addEventListener("click", () => closeTo({ view: "writings" }));
+      dialogContent.replaceChildren(heading, message, browse);
+      if (!dialog.open) dialog.showModal();
+      return;
+    }
+    if (currentScan?.number !== route.scan?.number || currentPiece?.id !== route.piece?.id) {
+      if (imageDialog.open) imageDialog.close();
+      currentScan = null;
+    }
+    if (currentPiece?.id !== route.piece?.id || (!route.piece && dialog.open)) {
+      if (dialog.open) dialog.close();
+      currentPiece = route.piece || null;
+      if (currentPiece) renderPiece(currentPiece);
+    }
+    if (route.scan && !currentScan) {
+      currentScan = route.scan;
+      renderImage(currentScan, currentPiece);
+    }
+  };
+
+  window.addEventListener("popstate", applyRoute);
+  navButtons.forEach((button) => button.addEventListener("click", () => navigate({ view: button.dataset.view })));
   search.addEventListener("input", () => {
     searchTerm = search.value.trim().toLowerCase();
     renderView();
   });
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && (imageDialog.open || dialog.open)) {
+      event.preventDefault();
+      if (imageDialog.open) closeImage();
+      else closePiece();
+      return;
+    }
     if (event.key === "/" && !event.target.matches("input, textarea") && !dialog.open && !imageDialog.open) {
       event.preventDefault();
       search.focus();
     }
   });
-  document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
-  document.querySelector(".image-dialog-close").addEventListener("click", () => imageDialog.close());
+  document.querySelector(".dialog-close").addEventListener("click", closePiece);
+  document.querySelector(".image-dialog-close").addEventListener("click", closeImage);
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closePiece();
+  });
+  imageDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeImage();
+  });
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) closePiece();
   });
   imageDialog.addEventListener("click", (event) => {
-    if (event.target === imageDialog) imageDialog.close();
+    if (event.target === imageDialog) closeImage();
   });
 
   const start = async () => {
@@ -463,6 +699,20 @@
       const response = await fetch("./scan-manifest.json");
       if (!response.ok) throw new Error(`Scan manifest request failed (${response.status})`);
       scans = await response.json();
+      try {
+        const { validateTranscriptions } = await import("./transcription-data.mjs");
+        const textResponse = await fetch("../transcriptions/pages.json");
+        if (!textResponse.ok) throw new Error(`Transcription request failed (${textResponse.status})`);
+        const readingData = await textResponse.json();
+        transcriptionByScan = validateTranscriptions(readingData, scans);
+        transcriptionReviewDate = readingData.reviewDate;
+      } catch (error) {
+        console.error("Could not load transcription reading text:", error);
+        transcriptionError = "Reading text could not be loaded. The scans and historical notes are still available; please reload to try again.";
+        const notice = document.querySelector("#transcription-notice");
+        notice.textContent = transcriptionError;
+        notice.hidden = false;
+      }
       const cover = scans.find((scan) => scan.section === "00-cover");
       if (cover) {
         const coverImage = document.querySelector("#cover-image");
@@ -473,6 +723,8 @@
       }
       renderFilters();
       renderView();
+      ready = true;
+      applyRoute();
     } catch (error) {
       console.error("Could not load the scan archive:", error);
       content.replaceChildren(element("p", "empty-state", "The page scans could not be loaded. Please try again or contact the archive maintainer."));
